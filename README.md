@@ -15,7 +15,7 @@
   
   The program should display the average marks up to two decimal places and the corresponding grade. 
   
-# Date : 
+# Date : 22/10/2026 
 # Aim:
  To build a C program that receives inputs for a student’s marks in three subjects, calculates the average, and determines the grade using nested if-else statements with safe floating-point comparisons.
 # Algorithm:
@@ -56,7 +56,43 @@
 ### Step 11:
   Stop
 # Program:
+#include <stdio.h> #include <math.h>
+
+#define EPS 1e-9
+
+int main(void) { float math, science, english;
+
+printf("Enter marks in Math, Science and English: ");
+if (scanf("%f %f %f", &math, &science, &english) != 3) {
+    printf("Invalid input.\n");
+    return 1;
+}
+
+double avg = (math + science + english) / 3.0;
+avg = round(avg * 100.0) / 100.0;   /* round to 2 decimals first */
+
+char grade;
+if (avg >= 90.0 - EPS) {
+    grade = 'A';
+} else {
+    if (avg >= 75.0 - EPS) {
+        grade = 'B';
+    } else {
+        if (avg >= 50.0 - EPS) {
+            grade = 'C';
+        } else {
+            grade = 'F';
+        }
+    }
+}
+
+printf("Average marks: %.2f\n", avg);
+printf("Grade: %c\n", grade);
+return 0;
+}
 # Output:
+<img width="716" height="155" alt="image" src="https://github.com/user-attachments/assets/35519564-0995-4afa-acb9-c468fdae83fa" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -64,7 +100,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # IAPR-2- Module 2 - FoC
 # Ex.No:7
   Develop a C program to display the multiplication table of a given number (15) up to 10.
-# Date : 
+# Date : 22/10/2026
 # Aim:
  To develop a C program that prints the multiplication table of the number 15 up to 10 using a for loop.
 # Algorithm:
@@ -88,7 +124,18 @@ Thus, the program was implemented and executed successfully, and the required ou
   Stop
 
 # Program:
+#include <stdio.h>
+
+int main(void) { int n = 15;
+
+for (int i = 1; i <= 10; i++) {
+    printf("%d x %d = %d\n", n, i, n * i);
+}
+return 0;
+}
 # Output:
+<img width="602" height="321" alt="image" src="https://github.com/user-attachments/assets/4114a406-a6f4-4e13-b832-dffd06ff2004" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -96,7 +143,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # IAPR-2- Module 2 - FoC
 # Ex.No:8
   Develop a C program to check whether a given number is prime or not.
-# Date : 
+# Date : 22/10/2026
 # Aim:
  To develop a C program that determines whether an input number is a prime number using a while loop.
 # Algorithm:
@@ -131,7 +178,33 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 7:   
   Stop
 # Program:
+#include <stdio.h>
+
+int main(void) { int n, isPrime = 1;
+
+printf("Enter a number: ");
+scanf("%d", &n);
+
+if (n <= 1) {
+    isPrime = 0;                 /* 0, 1 and negatives aren't prime */
+} else {
+    for (int i = 2; i * i <= n; i++) {
+        if (n % i == 0) {
+            isPrime = 0;
+            break;
+        }
+    }
+}
+
+if (isPrime)
+    printf("%d is a prime number.\n", n);
+else
+    printf("%d is not a prime number.\n", n);
+return 0;
+}
 # Output:
+<img width="723" height="120" alt="image" src="https://github.com/user-attachments/assets/91725138-99d9-4513-9e87-0b35ad3eb092" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -147,7 +220,7 @@ Thus, the program was implemented and executed successfully, and the required ou
  4   2  
  54321
  ```
-# Date : 
+# Date : 22/10/2026 
 # Aim:
  To build a C program that prints the required numeric pattern for a given value of n using nested loops.
 # Algorithm:
@@ -179,7 +252,30 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:   
   Stop
 # Program:
+#include <stdio.h>
+
+int main(void) { int n = 5;
+
+for (int i = 1; i <= n; i++) {
+    for (int j = 1; j <= n; j++) {
+        if (i == 1)
+            printf("%d", j);            /* top row: 1 2 3 4 5 */
+        else if (i == n)
+            printf("%d", n - j + 1);    /* bottom row: 5 4 3 2 1 */
+        else if (j == 1)
+            printf("%d", i);            /* left edge: row number */
+        else if (j == n)
+            printf("%d", n - i + 1);    /* right edge: counts down */
+        else
+            printf(" ");                /* inside: blank */
+    }
+    printf("\n");
+}
+return 0;
+}
 # Output:
+<img width="698" height="193" alt="image" src="https://github.com/user-attachments/assets/814fea13-d1a4-4494-aa1d-ad73089a91a4" />
+
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -204,7 +300,7 @@ Thus, the program was implemented and executed successfully, and the required ou
  2  3  4  5  6  7  0  7  6  5  4  3  2
  
  1  2  3  4  5  6  7  0  7  6  5  4  3  2  1
-
+# Date: 22/10/2026
 # Aim: 
   To formulate a C program to print a symmetric numeric pattern in which each row contains an increasing sequence of numbers from the row value up to 7, followed by 0 in the center, and then a decreasing sequence of numbers back to the row value.
 # Algorithm:
@@ -232,6 +328,24 @@ Thus, the program was implemented and executed successfully, and the required ou
   Decrease i by 1 and go back to Step 6.
 ### Step 8:
   Stop
+# Program:
+#include <stdio.h>
+
+int main(void) { for (int k = 0; k <= 7; k++) { /* left side: counts up from (8-k) to 7 */ for (int j = 8 - k; j <= 7; j++) printf("%d ", j);
+
+    printf("0");
+
+    /* right side: counts down from 7 to (8-k) */
+    for (int j = 7; j >= 8 - k; j--)
+        printf(" %d", j);
+
+    printf("\n");
+}
+return 0;
+}
+# Output:
+<img width="716" height="257" alt="image" src="https://github.com/user-attachments/assets/bce4052e-8287-4545-8a52-a87194f0d683" />
+
 # Result:
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
